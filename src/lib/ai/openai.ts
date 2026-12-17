@@ -42,6 +42,7 @@ export async function structured<T extends z.ZodType>(
   try {
     const response = await client.chat.completions.create({
       model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
+      max_completion_tokens: 8192,
       temperature: 0.3,
       messages: [
         { role: "system", content: system },
